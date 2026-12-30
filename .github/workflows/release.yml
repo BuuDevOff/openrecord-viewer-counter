@@ -1,0 +1,68 @@
+# A tag such as v1.0.0 builds the plugin for each system, packs them into one
+# .orplugin file, and publishes it with the pictures of the listing.
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+env:
+  # The kit's packing tool, of the same version as the kit in Cargo.toml.
+  KIT: 2b6bfb653decdc04871dfebc7e3b8d13f854371e
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - { os: windows-latest, target: x86_64-pc-windows-msvc, system: windows-x86_64, file: viewer-counter.exe }
+          - { os: ubuntu-22.04, target: x86_64-unknown-linux-gnu, system: linux-x86_64, file: viewer-counter }
+          - { os: macos-latest, target: aarch64-apple-darwin, system: macos-aarch64, file: viewer-counter }
+          - { os: macos-latest, target: x86_64-apple-darwin, system: macos-x86_64, file: viewer-counter }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: rustup target add ${{ matrix.target }}
+      - run: cargo build --locked --release --target ${{ matrix.target }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.system }}
+          path: target/${{ matrix.target }}/release/${{ matrix.file }}
+          if-no-files-found: error
+  publish:
+    needs: build
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: built
+      - name: The tag is the version of the plugin
+        run: |
+          test "v$(jq -r .plugin_version plugin.json)" = "$GITHUB_REF_NAME"
+          grep -q "^version = \"${GITHUB_REF_NAME#v}\"" Cargo.toml
+          grep -q "/download/$GITHUB_REF_NAME/" openrecord-listing.json
+      - run: cargo install --locked --git https://github.com/BuuDevOff/OpenRecord --rev "$KIT" openrecord-plugins --bin openrecord-plugin-pack
+      - name: Pack and sign
+        env:
+          PUBLISHER_SEED: ${{ secrets.PUBLISHER_SEED }}
+        run: |
+          umask 077
+          printf %s "$PUBLISHER_SEED" | base64 -d > "$RUNNER_TEMP/publisher.seed"
+          chmod +x built/*/viewer-counter
+          openrecord-plugin-pack pack plugin.json "$RUNNER_TEMP/publisher.seed" package \
+            windows-x86_64=built/windows-x86_64/viewer-counter.exe \
+            linux-x86_64=built/linux-x86_64/viewer-counter \
+            macos-aarch64=built/macos-aarch64/viewer-counter \
+            macos-x86_64=built/macos-x86_64/viewer-counter
+          rm "$RUNNER_TEMP/publisher.seed"
+          openrecord-plugin-pack one-file package viewer-counter.orplugin
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "Viewer counter ${GITHUB_REF_NAME#v}" \
+            --notes "$(jq -r .news openrecord-listing.json)" \
+            viewer-counter.orplugin openrecord-listing.json \
+            listing/logo.png listing/each-platform.png listing/backgrounds.png listing/own-logo.png

@@ -1,0 +1,12 @@
+{
+  "format": "openrecord.plugin",
+  "version": 4,
+  "id": "studio.openrecord.viewer-counter",
+  "name": "Viewer counter",
+  "plugin_version": "1.0.0",
+  "publisher": "OpenRecord",
+  "license": "MIT",
+  "kind": "media-process",
+  "host_api": "0.1.3",
+  "capabilities": ["video-source", "read-viewers"]
+}

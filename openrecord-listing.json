@@ -1,0 +1,34 @@
+{
+  "title": "Viewer counter",
+  "author": "BuuDevOff",
+  "description": "Shows how many people watch your streams, for each platform, in total, or with your own logo.",
+  "local_description": {
+    "fr-FR": "Affiche combien de personnes regardent vos directs, par plateforme, au total, ou avec votre propre logo."
+  },
+  "logo": "https://github.com/BuuDevOff/openrecord-viewer-counter/releases/download/v1.0.0/logo.png",
+  "banner": "https://github.com/BuuDevOff/openrecord-viewer-counter/releases/download/v1.0.0/each-platform.png",
+  "image": [
+    {
+      "url": "https://github.com/BuuDevOff/openrecord-viewer-counter/releases/download/v1.0.0/each-platform.png",
+      "alt": "Six counters, one for each platform with its logo, and the total under them. The numbers are made up."
+    },
+    {
+      "url": "https://github.com/BuuDevOff/openrecord-viewer-counter/releases/download/v1.0.0/backgrounds.png",
+      "alt": "The same counters stacked, on a dark background, on a light one and on none. The numbers are made up."
+    },
+    {
+      "url": "https://github.com/BuuDevOff/openrecord-viewer-counter/releases/download/v1.0.0/own-logo.png",
+      "alt": "A counter with a logo of the user's, and short numbers. The numbers are made up."
+    }
+  ],
+  "contact": "contact@openrecord.studio",
+  "file": "viewer-counter.orplugin",
+  "category": "widget",
+  "tags": ["viewers", "live", "twitch", "youtube", "kick"],
+  "details": "Add the source to a scene and choose what it shows: every platform you stream to, the total, or one platform. Add it several times to place each platform on its own.\n\n- The logo of each platform, or yours\n- A dark or light background, or none\n- In a row or stacked, whole or short numbers\n\nOpenRecord asks Twitch, YouTube and Kick with the accounts you linked, while you stream. TikTok, Instagram and Facebook show their logo and a dash for now. The plugin never gets your accounts.",
+  "local_details": {
+    "fr-FR": "Ajoutez la source à une scène et choisissez ce qu'elle affiche : chaque plateforme où vous diffusez, le total, ou une seule plateforme. Ajoutez-la plusieurs fois pour placer chaque plateforme où vous voulez.\n\n- Le logo de chaque plateforme, ou le vôtre\n- Un fond sombre ou clair, ou aucun\n- En ligne ou empilé, nombres entiers ou courts\n\nOpenRecord interroge Twitch, YouTube et Kick avec les comptes que vous avez liés, pendant votre direct. TikTok, Instagram et Facebook affichent leur logo et un tiret pour l'instant. Le plugin ne reçoit jamais vos comptes."
+  },
+  "news": "First version.",
+  "local_news": { "fr-FR": "Première version." }
+}
