@@ -24,3 +24,8 @@ strip = true
 openrecord-application = { git = "https://github.com/BuuDevOff/OpenRecord", rev = "2b6bfb653decdc04871dfebc7e3b8d13f854371e" }
 openrecord-domain = { git = "https://github.com/BuuDevOff/OpenRecord", rev = "2b6bfb653decdc04871dfebc7e3b8d13f854371e" }
 openrecord-media-core = { git = "https://github.com/BuuDevOff/OpenRecord", rev = "2b6bfb653decdc04871dfebc7e3b8d13f854371e" }
+
+# OpenRecord takes no file over 256 MiB, which a Linux build with its debugging
+# information goes past.
+[profile.dev]
+debug = 0
